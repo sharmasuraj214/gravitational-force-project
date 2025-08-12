@@ -1,0 +1,56 @@
+
+
+def gravitational_pull(body_mass1, body_mass2, separation):
+    """
+    Calculates the gravitational force between two bodies.
+
+    Args:
+        body_mass1 (float): Mass of the first body in kilograms.
+        body_mass2 (float): Mass of the second body in kilograms.
+        separation (float): Distance between the bodies in meters.
+
+    Returns:
+        float: Force in Newtons, or None if inputs are invalid.
+    """
+    G_CONST = 6.67430e-11  # m^3 kg^-1 s^-2
+
+    if body_mass1 <= 0 or body_mass2 <= 0 or separation <= 0:
+        print("❌ Error: Mass and distance must be positive numbers.")
+        return None
+
+    try:
+        force_value = G_CONST * (body_mass1 * body_mass2) / (separation ** 2)
+        return force_value
+    except ZeroDivisionError:
+        print("❌ Error: Distance cannot be zero.")
+        return None
+    except Exception as err:
+        print(f"⚠ Unexpected issue: {err}")
+        return None
+
+def run_calculator():
+    """
+    Gets user input and displays gravitational force.
+    """
+    print("🌍 Gravitational Attraction Calculator 🌍")
+    print("Enter the required values below:")
+
+    try:
+        mass_a = float(input("Mass of first object (kg): "))
+        mass_b = float(input("Mass of second object (kg): "))
+        distance_apart = float(input("Distance between objects (m): "))
+
+        force_result = gravitational_pull(mass_a, mass_b, distance_apart)
+
+        if force_result is not None:
+            print("\n-----------------------------------------")
+            print(f"Calculated gravitational pull: {force_result:.4e} N")
+            print("-----------------------------------------")
+
+    except ValueError:
+        print("\n❌ Invalid input. Please enter numbers only.")
+    except Exception as err:
+        print(f"\n⚠ An error occurred: {err}")
+
+if __name__ == "__main__":
+    run_calculator()
